@@ -1,0 +1,15 @@
+[Unit]
+Description=Run the Columbia parking citation monitor every 15 minutes
+Documentation=file:%h/columbia-parking/README.md
+
+[Timer]
+# First run 2 minutes after boot/login, then every 15 minutes thereafter.
+OnBootSec=2min
+OnUnitActiveSec=15min
+# Spread out runs slightly so you're not hammering the portal on the exact mark.
+RandomizedDelaySec=60
+Persistent=true
+Unit=columbia-parking.service
+
+[Install]
+WantedBy=timers.target

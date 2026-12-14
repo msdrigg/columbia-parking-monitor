@@ -1,0 +1,21 @@
+[Unit]
+Description=Columbia SC parking citation monitor (T2 portal scraper)
+Documentation=file:%h/columbia-parking/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust WorkingDirectory + the path to parking_monitor.py to where you installed it.
+WorkingDirectory=%h/columbia-parking
+# `uv run` resolves the inline dependencies (requests, beautifulsoup4) automatically.
+# Use the absolute path to uv (run `which uv`); ~/.local/bin/uv is common on Linux.
+ExecStart=%h/.local/bin/uv run %h/columbia-parking/parking_monitor.py
+# Config is read from the .env file next to the script (T2_USERNAME, SMTP_*, etc.).
+# Alternatively point at an EnvironmentFile instead of using .env:
+# EnvironmentFile=%h/columbia-parking/.env
+TimeoutStartSec=300
+Nice=10
+
+[Install]
+WantedBy=default.target
